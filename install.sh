@@ -378,11 +378,11 @@ conda_test() {
 	# run tests
 	log "running tests..."
 	if [[ $TEST_ALL ]] ; then
-	    pytest --pep8 tests
+	    pycodestyle && pytest tests
 	elif [[ $TEST_IMPORT ]] ; then
 	    pytest tests/test_import.py ;
 	elif [[ $TEST_STYLE ]] ; then
-	    pytest --pep8 -m pep8
+	    pycodestyle
 	fi
 
     else

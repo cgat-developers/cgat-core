@@ -77,7 +77,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Install MkDocs and Dependencies
         run: |
@@ -87,9 +87,11 @@ jobs:
                     pymdown-extensions \
                     mkdocs-material[imaging]
 
-      - name: Build and Deploy MkDocs Site
-        run: |
-          mkdocs build
-          mkdocs gh-deploy --force --clean
+      - name: Build MkDocs Site
+        run: mkdocs build
+
+      - name: Deploy MkDocs Site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: mkdocs gh-deploy --force --clean
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
