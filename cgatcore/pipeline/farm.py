@@ -313,11 +313,11 @@ class ResultBuilder:
             if not line:
                 break
             if self.header_regex:
-                if self.header_regex.search(l):
+                if self.header_regex.search(line):
                     break
             elif line[0] != "#":
                 break
-            options.stdlog.write(l)
+            options.stdlog.write(line)
 
         # print only the first header and check if
         # all the headers are the same.
@@ -356,10 +356,10 @@ class ResultBuilder:
                 self.parseHeader(infile, outfile, options)
 
             for line in infile:
-                nfields = l.count("\t")
+                nfields = line.count("\t")
 
                 if line[0] == "#":
-                    options.stdlog.write(l)
+                    options.stdlog.write(line)
                 elif self.nfields is not None and nfields != self.nfields:
                     # validate number of fields in row, raise warning
                     # for those not matching and skip.
@@ -378,7 +378,7 @@ class ResultBuilder:
                                 (self.mFieldIndex, line))
                         line = "\t".join(data) + "\n"
 
-                    outfile.write(l)
+                    outfile.write(line)
             infile.close()
 
 
@@ -829,7 +829,7 @@ def main(argv=None):
                     builder = ResultBuilderFasta(mapper=mapper)
                 elif filetype in (".mali", ):
                     builder = ResultBuilderFasta(mapper=MapperEmpty())
-                elif filetype in (".png"):
+                elif filetype == ".png":
                     builder = ResultBuilderCopies(mapper=mapper)
                 else:
                     builder = ResultBuilder(
